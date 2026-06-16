@@ -1007,7 +1007,7 @@ ChatGPT 可以帮你分析代码的时间复杂度的，这对于有些对 O（�
 
 下面是一个 Python 代码时间复杂度的分析：
 
-````
+```
 计算下面这段 Python 代码的时间复杂度：
 
 def foo(n: int):
@@ -1016,7 +1016,7 @@ def foo(n: int):
         for j in range(i):
             count += 1
     return count
-````
+```
 
 ChatGPT 会给出这样的答案和解释：
 
@@ -1047,45 +1047,37 @@ def foo(n: int):
 
 ChatGPT 的回复会让你惊掉下巴：
 
-````
-这个函数的时间复杂度为 $O(n^2)$，因为它包含了两个嵌套的循环。可以尝试优化该函数的时间复杂度，使其更加高效。下面是几种可能的优化方式：
-
-1. 使用数学公式直接计算结果
-观察该函数的功能，可以发现它实际上计算的是 $0+1+2+...+(n-1)$，也就是 $n$ 个非负整数的和。这个和可以使用数学公式 $\frac{n(n-1)}{2}$ 直接计算得出，而不需要使用循环来累加。
-
-优化后的代码如下：
-
-```
-python
-Copy code
-def foo(n: int):
-    return n * (n - 1) // 2
-```
-    
-2. 使用生成器表达式
-如果必须使用循环来累加，可以使用生成器表达式来避免创建一个完整的列表。生成器表达式可以一次生成一个值，而不是一次生成一个完整的列表。这种方法可以减少内存占用，特别是在处理大型数据集时。
-
-优化后的代码如下：
-
-```
-python
-Copy code
-def foo(n: int):
-    return sum(i for i in range(n) for j in range(i))
-```
-    
-3. 使用等差数列公式
-如果将外层循环中的 $i$ 视为等差数列的第 $n$ 项，那么内层循环中的 $j$ 就是等差数列的前 $n$ 项和。因此，可以使用等差数列公式来计算内层循环中的和，而不需要使用循环。
-
-优化后的代码如下：
-
-```
-python
-Copy code
-def foo(n: int):
-    return sum(i * (i - 1) // 2 for i in range(n))
-```
-````
+> 这个函数的时间复杂度为 $O(n^2)$，因为它包含了两个嵌套的循环。可以尝试优化该函数的时间复杂度，使其更加高效。下面是几种可能的优化方式：
+>
+> 1. 使用数学公式直接计算结果
+> 观察该函数的功能，可以发现它实际上计算的是 $0+1+2+...+(n-1)$，也就是 $n$ 个非负整数的和。这个和可以使用数学公式 $\frac{n(n-1)}{2}$ 直接计算得出，而不需要使用循环来累加。
+>
+> 优化后的代码如下：
+>
+> ```python
+> def foo(n: int):
+>     return n * (n - 1) // 2
+> ```
+>
+> 2. 使用生成器表达式
+> 如果必须使用循环来累加，可以使用生成器表达式来避免创建一个完整的列表。生成器表达式可以一次生成一个值，而不是一次生成一个完整的列表。这种方法可以减少内存占用，特别是在处理大型数据集时。
+>
+> 优化后的代码如下：
+>
+> ```python
+> def foo(n: int):
+>     return sum(i for i in range(n) for j in range(i))
+> ```
+>
+> 3. 使用等差数列公式
+> 如果将外层循环中的 $i$ 视为等差数列的第 $n$ 项，那么内层循环中的 $j$ 就是等差数列的前 $n$ 项和。因此，可以使用等差数列公式来计算内层循环中的和，而不需要使用循环。
+>
+> 优化后的代码如下：
+>
+> ```python
+> def foo(n: int):
+>     return sum(i * (i - 1) // 2 for i in range(n))
+> ```
 
 怎么样？ChatGPT 给出了现有代码的问题分析，并给出了三个可行的优化方案，并详细解释了每种方法，是不是有被惊艳到？！
 
@@ -1102,19 +1094,17 @@ def foo(n: int):
 
 ChatGPT 就会非常神奇的帮我们写好命令并做好解释：
 
-````
-在命令行中输入：
-
-```
-grep -rl "foobar" /tmp/abc | grep "\.txt$" > output.txt
-```
-
-解释：
-
-* `grep -rl "foobar" /tmp/abc`：在 /tmp/abc 目录下查找所有包含字符串 "foobar" 的文件，并返回这些文件的路径和名称。其中，-r 参数表示递归查找子目录，-l 参数表示只返回文件名，而不返回匹配的具体行内容。
-* `grep "\.txt$"`：过滤出以 .txt 结尾的文件。注意，因为 . 和 $ 在正则表达式中具有特殊含义，所以需要用 \ 来转义这两个字符。
-* `> output.txt`：将命令行的标准输出重定向到名为 output.txt 的文件中，从而将符合要求的文件列表写入到该文件中。如果 output.txt 不存在，则会创建该文件；如果已存在，则会覆盖其中的内容。
-````
+> 在命令行中输入：
+>
+> ```
+> grep -rl "foobar" /tmp/abc | grep "\.txt$" > output.txt
+> ```
+>
+> 解释：
+>
+> * `grep -rl "foobar" /tmp/abc`：在 /tmp/abc 目录下查找所有包含字符串 "foobar" 的文件，并返回这些文件的路径和名称。其中，-r 参数表示递归查找子目录，-l 参数表示只返回文件名，而不返回匹配的具体行内容。
+> * `grep "\.txt$"`：过滤出以 .txt 结尾的文件。注意，因为 . 和 $ 在正则表达式中具有特殊含义，所以需要用 \ 来转义这两个字符。
+> * `> output.txt`：将命令行的标准输出重定向到名为 output.txt 的文件中，从而将符合要求的文件列表写入到该文件中。如果 output.txt 不存在，则会创建该文件；如果已存在，则会覆盖其中的内容。
 
 有被深深的震撼到吧？！所以以后遇到不知道的如何使用  Linux 命令行做的任务，比如解压缩文件什么的，都可以让 ChatGPT 帮你写命令。
 
@@ -1183,37 +1173,35 @@ for i in range(10):
 
 ChatGPT 不仅给出了正确的答案，还非常贴心的告诉我错在哪里了，为什么是错的，太贴心了：
 
-````
-这个程序有几个语法和逻辑错误，以下是修复后的程序：
-
-```python
-import random
-
-a = random.randint(1, 12)
-b = random.randint(1, 12)
-
-for i in range(10):
-    question = "What is " + str(a) + " x " + str(b) + "? "
-    answer = int(input(question))
-    
-    if answer == a * b:
-        print("Well done!")
-    else:
-        print("No.")
-```
-
-修改说明：
-
-1. 第一行中的 "Random" 应该是小写的 "random"；
-2. 第一行应该导入了 "random" 库之后，才能使用 "random.randint()" 方法来生成随机整数；
-3. 在第 4 行和第 5 行中，应该将 Random 改为 random；
-4. 在第 6 行中，应该将变量 question 中的 a 和 b 转换为字符串，即改为 str(a) 和 str(b)；
-5. 在第 8 行中，应该使用双等号 == 来比较两个值是否相等，而不是单个等号 =，单个等号是赋值操作；
-6. 在第 9 行中，字符串 "Well done!" 应该加上引号；
-7. 在第 10 行中，应该将字符串 "No." 加上引号。
-
-这样就可以正确运行了，每次会随机出两个 1 到 12 之间的整数，然后出 10 道题，让用户输入答案，如果答对了会输出 "Well done!"，否则会输出 "No."。
-````
+> 这个程序有几个语法和逻辑错误，以下是修复后的程序：
+>
+> ```python
+> import random
+>
+> a = random.randint(1, 12)
+> b = random.randint(1, 12)
+>
+> for i in range(10):
+>     question = "What is " + str(a) + " x " + str(b) + "? "
+>     answer = int(input(question))
+>
+>     if answer == a * b:
+>         print("Well done!")
+>     else:
+>         print("No.")
+> ```
+>
+> 修改说明：
+>
+> 1. 第一行中的 "Random" 应该是小写的 "random"；
+> 2. 第一行应该导入了 "random" 库之后，才能使用 "random.randint()" 方法来生成随机整数；
+> 3. 在第 4 行和第 5 行中，应该将 Random 改为 random；
+> 4. 在第 6 行中，应该将变量 question 中的 a 和 b 转换为字符串，即改为 str(a) 和 str(b)；
+> 5. 在第 8 行中，应该使用双等号 == 来比较两个值是否相等，而不是单个等号 =，单个等号是赋值操作；
+> 6. 在第 9 行中，字符串 "Well done!" 应该加上引号；
+> 7. 在第 10 行中，应该将字符串 "No." 加上引号。
+>
+> 这样就可以正确运行了，每次会随机出两个 1 到 12 之间的整数，然后出 10 道题，让用户输入答案，如果答对了会输出 "Well done!"，否则会输出 "No."。
 
 是不是觉得 ChatGPT 的出现比 IDE 更好用呢？也许过不了多久，就会出现在 IDE 里集成 ChatGPT，在你写代码的同时，ChatGPT 在旁边不停的提醒你这里错了，那里不对。有点像是少林扫地僧在自己身边转来转去，边扫地边指导晚辈写代码的的感觉了！～
 
@@ -1223,21 +1211,19 @@ for i in range(10):
 
 下面我们来看这个例子：
 
-````
+```
 已知在一个 MySQL 数据库中存在一个名为 student 的表，这个表中有 id, score, gender 和 name 这几个字段。现在你帮我写个 SQL，用于查询这个表中 score 大于 60， gender 为 女 的学生的 name，要求按照 ID 升序排列。
-````
+```
 
 ChatGPT 不仅给出了 SQL 语句，还详细的向我解释了一番其中每个子句的含义：
 
-````
-可以使用以下 SQL 查询语句：
-
-```sql
-SELECT name FROM student WHERE score > 60 AND gender = '女' ORDER BY id ASC;
-```
-
-其中，`SELECT name` 表示我们只查询出学生的名字，`FROM student` 表示我们要查询的表是 student，`WHERE score > 60 AND gender = '女' `表示我们要筛选出分数大于 60 分，且性别为女的学生，`ORDER BY id ASC` 表示我们要按照 ID 升序排列查询结果。
-````
+> 可以使用以下 SQL 查询语句：
+>
+> ```sql
+> SELECT name FROM student WHERE score > 60 AND gender = '女' ORDER BY id ASC;
+> ```
+>
+> 其中，`SELECT name` 表示我们只查询出学生的名字，`FROM student` 表示我们要查询的表是 student，`WHERE score > 60 AND gender = '女' `表示我们要筛选出分数大于 60 分，且性别为女的学生，`ORDER BY id ASC` 表示我们要按照 ID 升序排列查询结果。
 
 有了 ChatGPT，从此老板再也没有担心过我的 SQL 语句！
 
